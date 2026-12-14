@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our 2nd Anniversary ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="load-heart">❤</div>
+  <p class="load-text">Preparing your surprise…</p>
+  <div class="load-bar"><span id="loadFill"></span></div>
+</div>
+
+<div id="fx"></div>
+<div id="flash"></div>
+<div id="toast"></div>
+
+<button id="musicBtn" aria-label="Play or pause music" title="Music">
+  <span class="bars"><i></i><i></i><i></i></span>
+</button>
+
+<main>
+
+<!-- SCREEN 1 : 3D WELCOME -->
+<section class="screen" id="s1">
+  <canvas id="three"></canvas>
+  <div class="ui1">
+    <div class="ui1-top">
+      <h1 class="hero-title">A Little Surprise For You ❤️</h1>
+      <p class="hero-sub">Something special is waiting inside…</p>
+    </div>
+    <button class="btn" id="openBtn">OPEN YOUR SURPRISE</button>
+  </div>
+</section>
+
+<!-- SCREEN 2 : DATE -->
+<section class="screen" id="s2">
+  <div class="inner">
+    <p class="kicker" id="d-kicker">THE DAY OUR STORY BEGAN</p>
+    <h2 class="big-date" id="d-date">15 DECEMBER 2024</h2>
+    <p class="quote" id="d-quote">Two souls, one beautiful journey.</p>
+    <div class="counter" id="d-counter">
+      <div class="count-num" id="dayCount">0</div>
+      <div class="count-label">days of loving each other</div>
+    </div>
+    <button class="btn" id="s2Next">CONTINUE ❤️</button>
+  </div>
+</section>
+
+<!-- SCREEN 3 : QUIZ -->
+<section class="screen" id="s3">
+  <div class="inner quiz">
+    <h2 class="title">HOW WELL DO YOU KNOW ME?</h2>
+    <p class="sub">Let’s see how much you remember about us!</p>
+    <div class="q-progress"><span id="qFill"></span></div>
+    <div class="q-dots" id="qDots"></div>
+    <p class="q-num" id="qNum"></p>
+    <h3 class="q-text" id="qText"></h3>
+    <div class="q-options" id="qOptions"></div>
+    <p class="q-msg" id="qMsg"></p>
+    <button class="btn" id="qNext" style="visibility:hidden">NEXT QUESTION</button>
+  </div>
+</section>
+
+<!-- SCREEN 4 : SECRET REVEAL -->
+<section class="screen dark" id="s4">
+  <div class="inner">
+    <div class="big-heart" id="bigHeart">❤</div>
+    <h2 class="unlock" id="unlockTitle">YOU UNLOCKED OUR LITTLE WORLD ❤️</h2>
+    <div class="gift" id="gift" role="button" aria-label="Open the gift" tabindex="0">
+      <div class="gbeam"></div>
+      <div class="glid"><i class="bow"></i></div>
+      <div class="gbox"></div>
+    </div>
+    <p class="tap-hint" id="tapHint">Tap the gift to open it</p>
+  </div>
+</section>
+
+<!-- SCREEN 5 : VIDEO -->
+<section class="screen" id="s5">
+  <div class="inner video-inner">
+    <h2 class="title">OUR LITTLE STORY IN MOTION</h2>
+    <div class="frame" id="vFrame">
+      <div class="frame-in">
+        <video id="video" playsinline preload="metadata" poster="images/photo1.jpg"></video>
+        <button class="v-big" id="vBig" aria-label="Play video">▶</button>
+        <div class="v-missing" id="vMissing">
+          <p>Video not found.</p>
+          <small>Add your file at <b>videos/anniversary-video.mp4</b></small>
+        </div>
+        <div class="v-bar">
+          <button id="vPlay" aria-label="Play or pause">▶</button>
+          <input type="range" id="vSeek" min="0" max="1000" value="0" aria-label="Seek">
+          <span id="vTime">0:00</span>
+          <button id="vMute" aria-label="Mute">🔊</button>
+          <button id="vFull" aria-label="Fullscreen">⛶</button>
+        </div>
+      </div>
+    </div>
+    <p class="quote">Every moment with you becomes a beautiful memory.</p>
+    <button class="btn ghost" id="vSkip">CONTINUE TO MEMORIES</button>
+  </div>
+</section>
+
+<!-- SCREEN 6 : MEMORIES -->
+<section class="screen" id="s6">
+  <div class="inner wide">
+    <h2 class="title">Some Moments, Forever Memories…</h2>
+    <div class="stage">
+      <figure class="polaroid side left" id="sideL"><img alt=""></figure>
+      <figure class="polaroid feature" id="feature">
+        <img id="fImg" alt="Memory photo">
+        <figcaption><span id="fCap"></span><small id="fDate"></small></figcaption>
+      </figure>
+      <figure class="polaroid side right" id="sideR"><img alt=""></figure>
+    </div>
+    <div class="g-controls">
+      <button class="round" id="gPrev" aria-label="Previous photo">‹</button>
+      <button class="pill" id="gAuto">▶ Slideshow</button>
+      <button class="round" id="gNext" aria-label="Next photo">›</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <button class="btn" id="s6Next">OUR JOURNEY ❤️</button>
+  </div>
+</section>
+
+<!-- SCREEN 7 : TIMELINE -->
+<section class="screen" id="s7">
+  <div class="inner wide">
+    <h2 class="title">OUR JOURNEY</h2>
+    <div class="tl" id="tl">
+      <div class="tl-line"><span id="tlFill"></span></div>
+    </div>
+    <button class="btn" id="s7Next">CONTINUE ❤️</button>
+  </div>
+</section>
+
+<!-- SCREEN 8 : LETTER -->
+<section class="screen dark" id="s8">
+  <div class="inner letter" id="letter">
+    <div class="letter-text" id="letterText"></div>
+    <div class="final-heart" id="finalHeart">❤</div>
+    <button class="btn" id="restartBtn" style="visibility:hidden">RELIVE OUR MEMORIES ❤️</button>
+  </div>
+</section>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lb" aria-hidden="true">
+  <button class="lb-x" id="lbClose" aria-label="Close">✕</button>
+  <button class="round lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <figure class="polaroid lb-card">
+    <img id="lbImg" alt="">
+    <figcaption><span id="lbCap"></span><small id="lbDate"></small></figcaption>
+  </figure>
+  <button class="round lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<audio id="bgm" loop preload="auto"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
